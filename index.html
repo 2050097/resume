@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="only light">
+    <meta name="supported-color-schemes" content="light">
+    <title>曹子庆 · 个人名片</title>
+    <style id="theme-vars">
+/* Personal Card — Brand Tokens (prefix: pc)
+   Tone: engineering / tech professional. Cool neutral base + single indigo primary. */
+
+:root {
+  color-scheme: light;
+  /* Surfaces */
+  --pc-background: #F7F8FA;
+  --pc-foreground: #0F172A;
+  --pc-card: #FFFFFF;
+  --pc-card-foreground: #0F172A;
+  --pc-popover: #FFFFFF;
+  --pc-popover-foreground: #0F172A;
+
+  /* Brand (single hue) */
+  --pc-primary: #4F46E5;
+  --pc-primary-foreground: #FFFFFF;
+
+  /* Muted / support */
+  --pc-muted: #EEF1F6;
+  --pc-muted-foreground: #64748B;
+
+  /* Lines & controls */
+  --pc-border: #E2E8F0;
+  --pc-input: #E2E8F0;
+  --pc-ring: #4F46E5;
+
+  /* Radius scale */
+  --pc-radius-sm: 4px;
+  --pc-radius-md: 8px;
+  --pc-radius-lg: 16px;
+
+  /* Spacing (8pt grid) */
+  --pc-s-1: 4px;
+  --pc-s-2: 8px;
+  --pc-s-3: 12px;
+  --pc-s-4: 16px;
+  --pc-s-5: 24px;
+  --pc-s-6: 32px;
+  --pc-s-7: 48px;
+  --pc-s-8: 80px;
+
+  /* Typography */
+  --pc-font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --pc-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Shadows (static surfaces only, alpha <= 0.05) */
+  --pc-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --pc-shadow-2: 0 8px 24px -8px rgba(15, 23, 42, 0.18);
+
+  /* Same-hue depth steps for surface layering */
+  --pc-primary-soft: rgba(79, 70, 229, 0.08);
+  --pc-primary-line: rgba(79, 70, 229, 0.18);
+}
+
+.dark {
+  --pc-background: #0B0B12;
+  --pc-foreground: #E6E8EE;
+  --pc-card: #14141C;
+  --pc-card-foreground: #E6E8EE;
+  --pc-popover: #14141C;
+  --pc-popover-foreground: #E6E8EE;
+  --pc-primary: #818CF8;
+  --pc-primary-foreground: #0B0B12;
+  --pc-muted: #1C1C26;
+  --pc-muted-foreground: #94A3B8;
+  --pc-border: #262633;
+  --pc-input: #262633;
+  --pc-ring: #818CF8;
+  --pc-primary-soft: rgba(129, 140, 248, 0.10);
+  --pc-primary-line: rgba(129, 140, 248, 0.22);
+}
+
+/* Typographic primitives */
+.pc-display {
+  font-family: var(--pc-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+.pc-h1 {
+  font-family: var(--pc-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+.pc-h2 {
+  font-family: var(--pc-font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.pc-body {
+  font-family: var(--pc-font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.pc-mono {
+  font-family: var(--pc-font-mono);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+    </style>
+    <style id="critical-body">
+      html { color-scheme: light; }
+      body {
+        color: var(--pc-foreground);
+        font-family: var(--pc-font-sans);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--pc-background);
+    --color-foreground: var(--pc-foreground);
+    --color-card: var(--pc-card);
+    --color-card-foreground: var(--pc-card-foreground);
+    --color-popover: var(--pc-popover);
+    --color-popover-foreground: var(--pc-popover-foreground);
+    --color-primary: var(--pc-primary);
+    --color-primary-foreground: var(--pc-primary-foreground);
+    --color-muted: var(--pc-muted);
+    --color-muted-foreground: var(--pc-muted-foreground);
+    --color-border: var(--pc-border);
+    --color-input: var(--pc-input);
+    --color-ring: var(--pc-ring);
+    --radius-sm: var(--pc-radius-sm);
+    --radius-md: var(--pc-radius-md);
+    --radius-lg: var(--pc-radius-lg);
+  }
+  @layer base {
+    body { background: var(--pc-background); color: var(--pc-foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--pc-background); }
+      .text-background { color: var(--pc-background); }
+      .border-background { border-color: var(--pc-background); }
+      .ring-background { --tw-ring-color: var(--pc-background); }
+      .bg-foreground { background-color: var(--pc-foreground); }
+      .text-foreground { color: var(--pc-foreground); }
+      .border-foreground { border-color: var(--pc-foreground); }
+      .ring-foreground { --tw-ring-color: var(--pc-foreground); }
+      .bg-card { background-color: var(--pc-card); }
+      .text-card { color: var(--pc-card); }
+      .border-card { border-color: var(--pc-card); }
+      .ring-card { --tw-ring-color: var(--pc-card); }
+      .bg-card-foreground { background-color: var(--pc-card-foreground); }
+      .text-card-foreground { color: var(--pc-card-foreground); }
+      .border-card-foreground { border-color: var(--pc-card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--pc-card-foreground); }
+      .bg-popover { background-color: var(--pc-popover); }
+      .text-popover { color: var(--pc-popover); }
+      .border-popover { border-color: var(--pc-popover); }
+      .ring-popover { --tw-ring-color: var(--pc-popover); }
+      .bg-popover-foreground { background-color: var(--pc-popover-foreground); }
+      .text-popover-foreground { color: var(--pc-popover-foreground); }
+      .border-popover-foreground { border-color: var(--pc-popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--pc-popover-foreground); }
+      .bg-primary { background-color: var(--pc-primary); }
+      .text-primary { color: var(--pc-primary); }
+      .border-primary { border-color: var(--pc-primary); }
+      .ring-primary { --tw-ring-color: var(--pc-primary); }
+      .bg-primary-foreground { background-color: var(--pc-primary-foreground); }
+      .text-primary-foreground { color: var(--pc-primary-foreground); }
+      .border-primary-foreground { border-color: var(--pc-primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--pc-primary-foreground); }
+      .bg-muted { background-color: var(--pc-muted); }
+      .text-muted { color: var(--pc-muted); }
+      .border-muted { border-color: var(--pc-muted); }
+      .ring-muted { --tw-ring-color: var(--pc-muted); }
+      .bg-muted-foreground { background-color: var(--pc-muted-foreground); }
+      .text-muted-foreground { color: var(--pc-muted-foreground); }
+      .border-muted-foreground { border-color: var(--pc-muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--pc-muted-foreground); }
+      .bg-border { background-color: var(--pc-border); }
+      .text-border { color: var(--pc-border); }
+      .border-border { border-color: var(--pc-border); }
+      .ring-border { --tw-ring-color: var(--pc-border); }
+      .bg-input { background-color: var(--pc-input); }
+      .text-input { color: var(--pc-input); }
+      .border-input { border-color: var(--pc-input); }
+      .ring-input { --tw-ring-color: var(--pc-input); }
+      .bg-ring { background-color: var(--pc-ring); }
+      .text-ring { color: var(--pc-ring); }
+      .border-ring { border-color: var(--pc-ring); }
+      .ring-ring { --tw-ring-color: var(--pc-ring); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+    <style id="critical-layout">
+      /* 静态布局兜底 — 不依赖 Tailwind 运行时编译 */
+      .pc-hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: 72px 24px;
+        box-sizing: border-box;
+      }
+      .pc-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(62% 52% at 50% 38%, var(--pc-primary-soft) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .pc-hero > * { position: relative; z-index: 1; }
+      .pc-hero-tag {
+        font-family: var(--pc-font-mono);
+        font-size: 13px;
+        color: var(--pc-muted-foreground);
+        margin: 0 0 28px;
+      }
+      .pc-hero-name {
+        font-size: clamp(48px, 9vw, 96px);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        text-wrap: balance;
+        word-break: keep-all;
+        margin: 0;
+      }
+      .pc-hero-intro {
+        max-width: 640px;
+        font-size: clamp(18px, 2.2vw, 20px);
+        line-height: 1.6;
+        color: var(--pc-muted-foreground);
+        margin: 22px auto 36px;
+      }
+      .pc-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+      .pc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: var(--pc-radius-md);
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .pc-btn-primary {
+        background-color: var(--pc-primary);
+        color: var(--pc-primary-foreground);
+      }
+      .pc-btn-primary:hover { transform: translateY(-1px); }
+      .pc-btn-ghost {
+        background-color: transparent;
+        color: var(--pc-foreground);
+        border: 1px solid var(--pc-border);
+      }
+      .pc-btn-ghost:hover { border-color: var(--pc-primary-line); }
+      .pc-btn [data-lucide] { width: 18px; height: 18px; transition: transform 0.15s ease; }
+      .pc-btn:hover [data-lucide] { transform: translateX(2px); }
+
+      .pc-section {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 72px 24px;
+        box-sizing: border-box;
+      }
+      .pc-section-title {
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        margin: 0 0 12px;
+      }
+      .pc-title-divider {
+        width: 40px;
+        height: 2px;
+        background: var(--pc-primary-line);
+        border: 0;
+        margin: 0 0 32px;
+      }
+      .pc-skills-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      @media (min-width: 720px) {
+        .pc-skills-grid { grid-template-columns: 1fr 1fr; }
+      }
+      .pc-skill-card {
+        background: var(--pc-card);
+        border: 1px solid var(--pc-border);
+        border-radius: var(--pc-radius-lg);
+        padding: 24px;
+        box-shadow: var(--pc-shadow-1);
+        box-sizing: border-box;
+      }
+      .pc-skill-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .pc-skill-head [data-lucide] {
+        width: 20px;
+        height: 20px;
+        color: var(--pc-primary);
+      }
+      .pc-skill-cat {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--pc-foreground);
+      }
+      .pc-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pc-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border-radius: var(--pc-radius-sm);
+        background: var(--pc-primary-soft);
+        color: var(--pc-primary);
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+      .pc-tag:hover { background: var(--pc-primary-line); }
+
+      .pc-contact {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 56px 24px 72px;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .pc-contact .pc-title-divider {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .pc-contact-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .pc-contact-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+        font-size: 16px;
+        color: var(--pc-foreground);
+        text-decoration: none;
+      }
+      .pc-contact-item [data-lucide] {
+        width: 18px;
+        height: 18px;
+        color: var(--pc-primary);
+        flex-shrink: 0;
+      }
+      .pc-contact-text {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pc-footer-mono {
+        margin: 40px 0 0;
+        font-family: var(--pc-font-mono);
+        font-size: 12px;
+        color: var(--pc-muted-foreground);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .pc-btn, .pc-btn [data-lucide], .pc-tag {
+          transition: none !important;
+        }
+        .pc-btn:hover { transform: none !important; }
+        .pc-btn:hover [data-lucide] { transform: none !important; }
+      }
+
+      /* Button resets for modal triggers */
+      button[data-modal-open] {
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      button.pc-contact-item {
+        background: none;
+        padding: 0;
+      }
+
+      /* Contact modal */
+      .pc-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+      }
+      .pc-modal-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .pc-modal {
+        background: var(--pc-card);
+        border-radius: var(--pc-radius-lg);
+        box-shadow: var(--pc-shadow-2);
+        padding: 32px;
+        max-width: 380px;
+        width: calc(100% - 48px);
+        transform: translateY(8px);
+        transition: transform 0.2s ease;
+        box-sizing: border-box;
+      }
+      .pc-modal-backdrop.is-open .pc-modal {
+        transform: translateY(0);
+      }
+      .pc-modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 24px;
+        color: var(--pc-foreground);
+      }
+      .pc-modal-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--pc-border);
+      }
+      .pc-modal-item:last-of-type {
+        border-bottom: none;
+      }
+      .pc-modal-item [data-lucide] {
+        width: 20px;
+        height: 20px;
+        color: var(--pc-primary);
+        flex-shrink: 0;
+      }
+      .pc-modal-item-label {
+        font-size: 12px;
+        color: var(--pc-muted-foreground);
+        margin-bottom: 2px;
+      }
+      .pc-modal-item-value {
+        font-size: 16px;
+        color: var(--pc-foreground);
+        word-break: break-all;
+      }
+      .pc-modal-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin-top: 24px;
+        padding: 10px;
+        border: 1px solid var(--pc-border);
+        border-radius: var(--pc-radius-md);
+        background: transparent;
+        color: var(--pc-foreground);
+        font-size: 14px;
+        cursor: pointer;
+        transition: border-color 0.15s ease;
+      }
+      .pc-modal-close:hover {
+        border-color: var(--pc-primary-line);
+      }
+
+      /* Skill modal */
+      .pc-skill-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 101;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.2s ease, visibility 0.2s ease;
+      }
+      .pc-skill-modal-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .pc-skill-modal {
+        background: var(--pc-card);
+        border-radius: var(--pc-radius-lg);
+        box-shadow: var(--pc-shadow-2);
+        padding: 32px;
+        max-width: 460px;
+        width: calc(100% - 48px);
+        max-height: 80vh;
+        overflow-y: auto;
+        transform: translateY(8px);
+        transition: transform 0.2s ease;
+        box-sizing: border-box;
+      }
+      .pc-skill-modal-backdrop.is-open .pc-skill-modal {
+        transform: translateY(0);
+      }
+      .pc-skill-modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin: 0 0 16px;
+        color: var(--pc-foreground);
+      }
+      .pc-skill-modal-desc {
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--pc-muted-foreground);
+        margin: 0;
+      }
+      .pc-tag {
+        cursor: pointer;
+        user-select: none;
+      }
+      .pc-tag:active {
+        transform: scale(0.96);
+      }
+
+      /* Particle background */
+      #pc-particles {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      body {
+        background: linear-gradient(135deg, #EEF0FF 0%, #F5F3FF 35%, #F0F4FF 70%, #ECFAF6 100%);
+        background-attachment: fixed;
+      }
+
+      /* Personal info badges */
+      .pc-info-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 36px;
+      }
+      .pc-info-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: var(--pc-radius-lg);
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(79, 70, 229, 0.12);
+        font-size: 14px;
+        color: var(--pc-foreground);
+      }
+      .pc-info-badge [data-lucide] {
+        width: 16px;
+        height: 16px;
+        color: var(--pc-primary);
+        flex-shrink: 0;
+      }
+      main { position: relative; z-index: 1; }
+    </style>
+
+    <!-- HERO -->
+    <section class="pc-hero">
+      <h1 class="pc-hero-name pc-display text-foreground">曹子庆</h1>
+      <p class="pc-hero-intro pc-body">具备扎实的编程能力与实际项目经验，擅长借助 AI 解决复杂业务逻辑，能快速学习新技术并落地。</p>
+      <div class="pc-info-row">
+        <span class="pc-info-badge"><i data-lucide="cake"></i>24 岁</span>
+        <span class="pc-info-badge"><i data-lucide="briefcase"></i>2 年工作经验</span>
+        <span class="pc-info-badge"><i data-lucide="map-pin"></i>重庆</span>
+      </div>
+      <div class="pc-cta-row">
+        <button class="pc-btn pc-btn-primary" type="button" data-modal-open>
+          <i data-lucide="contact"></i>
+          <span>联系方式</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="pc-section" id="skills">
+      <h2 class="pc-section-title pc-h2 text-foreground">技能矩阵</h2>
+      <hr class="pc-title-divider" />
+      <div class="pc-skills-grid">
+        <article class="pc-skill-card">
+          <div class="pc-skill-head">
+            <i data-lucide="database"></i>
+            <span class="pc-skill-cat">大数据生态</span>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag" data-skill="Hadoop">Hadoop</span>
+            <span class="pc-tag" data-skill="Spark">Spark</span>
+            <span class="pc-tag" data-skill="Hive">Hive</span>
+            <span class="pc-tag" data-skill="HBase">HBase</span>
+            <span class="pc-tag" data-skill="Storm">Storm</span>
+            <span class="pc-tag" data-skill="Zookeeper">Zookeeper</span>
+          </div>
+        </article>
+        <article class="pc-skill-card">
+          <div class="pc-skill-head">
+            <i data-lucide="code-2"></i>
+            <span class="pc-skill-cat">编程与数据</span>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag" data-skill="Python">Python</span>
+            <span class="pc-tag" data-skill="SQL">SQL</span>
+          </div>
+        </article>
+        <article class="pc-skill-card">
+          <div class="pc-skill-head">
+            <i data-lucide="terminal"></i>
+            <span class="pc-skill-cat">系统运维</span>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag" data-skill="Linux">Linux</span>
+            <span class="pc-tag" data-skill="Ubuntu">Ubuntu</span>
+          </div>
+        </article>
+        <article class="pc-skill-card">
+          <div class="pc-skill-head">
+            <i data-lucide="sparkles"></i>
+            <span class="pc-skill-cat">AI 工具链</span>
+          </div>
+          <div class="pc-tags">
+            <span class="pc-tag" data-skill="Trae">Trae</span>
+            <span class="pc-tag" data-skill="Claude Code">Claude Code</span>
+            <span class="pc-tag" data-skill="Gemini">Gemini</span>
+            <span class="pc-tag" data-skill="AI Agent">AI Agent（MCP + Skills 组合）</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="pc-contact" id="contact">
+      <h2 class="pc-section-title pc-h2 text-foreground">联系方式</h2>
+      <hr class="pc-title-divider" />
+      <div class="pc-contact-row">
+        <button class="pc-btn pc-btn-primary" type="button" data-modal-open>
+          <i data-lucide="contact"></i>
+          <span>查看联系方式</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CONTACT MODAL -->
+    <div class="pc-modal-backdrop" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="pc-modal">
+        <h3 class="pc-modal-title" id="modal-title">联系方式</h3>
+        <div class="pc-modal-item">
+          <i data-lucide="phone"></i>
+          <div>
+            <div class="pc-modal-item-label">电话</div>
+            <div class="pc-modal-item-value">17323650046</div>
+          </div>
+        </div>
+        <div class="pc-modal-item">
+          <i data-lucide="mail"></i>
+          <div>
+            <div class="pc-modal-item-label">邮箱</div>
+            <div class="pc-modal-item-value">caoziqing2050@163.com</div>
+          </div>
+        </div>
+        <button class="pc-modal-close" type="button" data-modal-close>关闭</button>
+      </div>
+    </div>
+
+    <!-- SKILL MODAL -->
+    <div class="pc-skill-modal-backdrop" id="skill-modal" role="dialog" aria-modal="true" aria-labelledby="skill-modal-title">
+      <div class="pc-skill-modal">
+        <h3 class="pc-skill-modal-title" id="skill-modal-title"></h3>
+        <p class="pc-skill-modal-desc" id="skill-modal-desc"></p>
+        <button class="pc-modal-close" type="button" data-skill-close>关闭</button>
+      </div>
+    </div>
+    </main>
+    <canvas id="pc-particles"></canvas>
+    <script>
+      lucide.createIcons();
+      (function() {
+        var modal = document.getElementById('contact-modal');
+        document.querySelectorAll('[data-modal-open]').forEach(function(btn) {
+          btn.addEventListener('click', function() { modal.classList.add('is-open'); });
+        });
+        document.querySelectorAll('[data-modal-close]').forEach(function(btn) {
+          btn.addEventListener('click', function() { modal.classList.remove('is-open'); });
+        });
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) { modal.classList.remove('is-open'); }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') { modal.classList.remove('is-open'); }
+        });
+      })();
+
+      /* Skill descriptions data */
+      var skillData = {
+        'Hadoop': 'Apache Hadoop 是一个开源的分布式计算框架，由 Doug Cutting 于 2006 年创建，灵感来自 Google 的 MapReduce 和 GFS 论文。其核心组件包括 HDFS（分布式文件系统）和 MapReduce（分布式计算模型），能够将大规模数据分散存储在廉价的服务器集群上并行处理。Hadoop 具有高容错性、高扩展性和高可靠性等特点，可在数千个节点上处理 PB 级数据，广泛应用于日志分析、数据挖掘、推荐系统等大数据场景，是大数据生态系统的基石。',
+        'Spark': 'Apache Spark 是一个开源的统一分析引擎，专为大规模数据处理而设计。与 Hadoop MapReduce 的磁盘计算不同，Spark 采用内存计算技术，处理速度可达 MapReduce 的 100 倍以上。它支持批处理、流处理、机器学习和图计算等多种工作负载，提供统一 API。核心组件包括 Spark Core、Spark SQL、Spark Streaming、MLlib 和 GraphX。Spark 已成为大数据领域最受欢迎的计算框架，被广泛应用于实时数据分析、ETL 处理和机器学习模型训练等场景。',
+        'Hive': 'Apache Hive 是建立在 Hadoop 之上的数据仓库工具，提供类 SQL 查询语言 HiveQL，使用户能够方便地对存储在 HDFS 中的大规模数据进行查询和分析。Hive 将 SQL 语句自动转换为 MapReduce 或 Tez 任务执行，降低了大数据分析的门槛。它支持数据分区、分桶和索引等优化机制，适合处理结构化数据的批量分析。Hive 广泛应用于数据仓库构建、报表生成和离线数据分析等场景，是 Hadoop 生态系统中重要的数据仓库组件。',
+        'HBase': 'Apache HBase 是一个开源的分布式 NoSQL 数据库，基于 Google Bigtable 论文设计，运行在 HDFS 之上。它支持对数十亿行、数百万列的大规模结构化数据进行随机实时读写访问。HBase 具有高可靠性、高性能和可扩展性等特点，支持自动分片和故障恢复，通过 RegionServer 管理数据分区。它广泛应用于海量数据的实时查询场景，如用户画像、消息存储、时序数据等，是 Hadoop 生态系统中处理实时随机读写的关键组件。',
+        'Storm': 'Apache Storm 是一个开源的分布式实时计算系统，能够对无界数据流进行可靠的处理。Storm 提供了低延迟、高吞吐量的流处理能力，保证每条消息至少被处理一次。其核心概念包括 Topology（拓扑）、Spout（数据源）和 Bolt（处理单元），通过组合这些组件构建复杂的数据处理流水线。Storm 广泛应用于实时日志分析、实时推荐、欺诈检测、在线监控等场景，是大数据实时处理领域的重要工具。',
+        'Zookeeper': 'Apache ZooKeeper 是一个开源的分布式协调服务，为分布式应用提供一致性管理。它通过类似文件系统的树状数据结构维护配置信息、命名服务、分布式锁和集群状态等元数据。ZooKeeper 采用 Leader-Follower 架构，通过 ZAB 协议保证数据一致性，支持集群半数以上节点存活即可正常服务。它广泛应用于 Hadoop HA、HBase Master 选举、Kafka 集群管理等场景，是分布式系统中不可或缺的协调组件。',
+        'Python': 'Python 是一种高级通用编程语言，由 Guido van Rossum 于 1991 年发布。它以简洁优雅的语法和强大的标准库著称，强调代码可读性和开发效率。Python 支持面向对象、函数式和过程式编程范式，拥有丰富的第三方生态，在数据科学、人工智能、Web 开发、自动化运维等领域广泛应用。NumPy、Pandas、Scikit-learn 等库使其成为数据分析和机器学习的首选语言。Python 已成为全球最受欢迎的编程语言之一。',
+        'SQL': 'SQL（Structured Query Language，结构化查询语言）是用于管理关系型数据库的标准语言，由 IBM 于 1970 年代开发。SQL 支持数据定义、数据操作、数据查询和数据控制四大功能，通过 SELECT、INSERT、UPDATE、DELETE 等语句操作数据。它支持复杂的多表关联、聚合、子查询和窗口函数等高级特性。SQL 是数据分析师、数据库管理员和后端开发者的必备技能，广泛应用于 MySQL、PostgreSQL、Oracle 等主流数据库系统。',
+        'Linux': 'Linux 是一个开源的类 Unix 操作系统内核，由 Linus Torvalds 于 1991 年创建。它具有多用户、多任务、稳定安全和免费开源等特点，支持从嵌入式设备到超级计算机的各种硬件平台。Linux 提供强大的命令行工具链，支持 Shell 脚本编程、进程管理、网络配置和文件系统管理等功能。它是服务器领域的主流操作系统，广泛应用于云计算、大数据、容器化和 DevOps 等场景，是后端开发和运维工程师的核心技能。',
+        'Ubuntu': 'Ubuntu 是基于 Debian 的开源 Linux 发行版，由 Canonical 公司于 2004 年发布。它以易用性和人性化设计著称，提供友好的桌面环境和丰富的软件仓库。Ubuntu 采用 APT 包管理器，支持快速安装和更新软件，拥有庞大的社区支持。它每六个月发布一个新版本，每两年发布一个长期支持版（LTS）。Ubuntu 广泛应用于桌面办公、服务器部署、云计算和开发环境搭建等场景，是最受欢迎的 Linux 发行版之一。',
+        'Trae': 'Trae 是字节跳动于 2025 年推出的 AI 原生集成开发环境（AI IDE），从底层架构就将 AI 能力深度集成，而非以插件形式附加。它支持 AI 问答、代码自动补全、基于 Agent 的全自动编程模式等功能，开发者可通过自然语言描述需求，AI 自主完成从需求理解到代码生成的全流程。Trae 提供国内网络优化，开箱即用，降低了 AI 编程工具的使用门槛。其核心特色包括 SOLO 全自动编程模式和 Tab-Cue 交互，在国内 AI IDE 领域具有领先地位。',
+        'Claude Code': 'Claude Code 是 Anthropic 官方推出的命令行界面（CLI）AI 编程助手，让开发者在终端中直接使用 Claude 模型读取和修改项目代码、编写新功能、修复 Bug 和重构代码。它无需图形界面，通过终端命令启动，具有轻量和高效的特点。Claude Code 支持 Claude 系列模型（Sonnet/Opus），能够理解项目上下文并执行复杂的编程任务。它适合喜欢命令行工作流的开发者，是 AI 辅助编程领域的重要工具。',
+        'Gemini': 'Gemini 是 Google DeepMind 和 Google Research 共同开发的人工智能大模型系列，于 2023 年 12 月发布。它原生支持多模态能力，能够理解和处理文本、图像、音频和视频等多种输入。Gemini 提供 Ultra、Pro、Flash 等多个版本，在不同规模和场景下平衡性能与成本。它在数学推理、代码生成、复杂语境理解和长上下文处理方面表现突出，已集成到 Google 搜索、Workspace 等产品中，是 OpenAI GPT 的主要竞争对手之一。',
+        'AI Agent': 'AI Agent（AI 智能体）是能够感知环境、自主决策和执行任务的智能系统。通过 MCP（Model Context Protocol，模型上下文协议）连接外部工具和数据源，结合 Skills（技能）定义特定能力，AI Agent 可以自主规划任务步骤、调用工具、处理结果并迭代优化。它突破了传统 AI 单轮对话的局限，能够完成多步骤、跨系统的复杂工作流。AI Agent 广泛应用于自动化编程、数据分析、内容创作和业务流程自动化等场景，是 AI 应用发展的重要方向。'
+      };
+
+      /* Skill modal interaction */
+      (function() {
+        var skillModal = document.getElementById('skill-modal');
+        var skillTitle = document.getElementById('skill-modal-title');
+        var skillDesc = document.getElementById('skill-modal-desc');
+
+        document.querySelectorAll('.pc-tag[data-skill]').forEach(function(tag) {
+          tag.addEventListener('click', function() {
+            var key = tag.getAttribute('data-skill');
+            if (skillData[key]) {
+              skillTitle.textContent = key;
+              skillDesc.textContent = skillData[key];
+              skillModal.classList.add('is-open');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-skill-close]').forEach(function(btn) {
+          btn.addEventListener('click', function() { skillModal.classList.remove('is-open'); });
+        });
+        skillModal.addEventListener('click', function(e) {
+          if (e.target === skillModal) { skillModal.classList.remove('is-open'); }
+        });
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape') { skillModal.classList.remove('is-open'); }
+        });
+      })();
+
+      /* Scroll reveal animation — all sections fade in, GPU-friendly, re-triggerable */
+      (function() {
+        var revealEls = document.querySelectorAll('.pc-hero, .pc-section, .pc-contact');
+        revealEls.forEach(function(el) {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.5s ease-out';
+        });
+        if ('IntersectionObserver' in window) {
+          var observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+              if (entry.isIntersecting) {
+                entry.target.style.willChange = 'opacity';
+                entry.target.style.opacity = '1';
+              } else {
+                entry.target.style.opacity = '0';
+              }
+            });
+          }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+          revealEls.forEach(function(el) { observer.observe(el); });
+          /* Release willChange after transition completes to free GPU memory */
+          revealEls.forEach(function(el) {
+            el.addEventListener('transitionend', function() {
+              el.style.willChange = 'auto';
+            });
+          });
+        } else {
+          revealEls.forEach(function(el) { el.style.opacity = '1'; });
+        }
+      })();
+      (function() {
+        var canvas = document.getElementById('pc-particles');
+        var ctx = canvas.getContext('2d');
+        var particles = [];
+        var particleCount = 60;
+        var maxDist = 140;
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        for (var i = 0; i < particleCount; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 2 + 1
+          });
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(79, 70, 229, 0.25)';
+            ctx.fill();
+          }
+
+          for (var a = 0; a < particles.length; a++) {
+            for (var b = a + 1; b < particles.length; b++) {
+              var dx = particles[a].x - particles[b].x;
+              var dy = particles[a].y - particles[b].y;
+              var dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < maxDist) {
+                ctx.beginPath();
+                ctx.moveTo(particles[a].x, particles[a].y);
+                ctx.lineTo(particles[b].x, particles[b].y);
+                ctx.strokeStyle = 'rgba(79, 70, 229, ' + (0.12 * (1 - dist / maxDist)) + ')';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+      })();
+    </script>
+</body>
+</html>
